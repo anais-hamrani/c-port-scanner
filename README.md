@@ -7,9 +7,9 @@ Ce projet a été développé dans le cadre de ma préparation en cybersécurit�
 ## Fonctionnalités
 
 - Scan d'une plage de ports TCP sur une adresse IPv4 cible (`TCP connect scan`).
-- Gestion de connexions non-bloquantes avec délai d'expiration (*timeout*) configurable via `fcntl()` et `select()`.
-- Identification des services actifs par lecture de bannière (*banner grabbing*) sur les ports ouverts (SSH, FTP, SMTP, HTTP, etc.).
-- Affichage clair des ports ouverts et de l'état de la réponse du service.
+- Gestion des connexions non-bloquantes avec délai d'expiration (*timeout*) via `fcntl()` et `select()`.
+- Identification des services actifs par lecture de bannière (*banner grabbing*) sur les ports ouverts (écoute passive puis envoi d'une sonde `HEAD / HTTP/1.0` si nécessaire).
+- Signalement automatique des ports sensibles ou protocoles non chiffrés exposés (FTP, Telnet, HTTP, SMB, RDP).
 
 ## Architecture et choix techniques
 
@@ -22,16 +22,20 @@ Ce projet a été développé dans le cadre de ma préparation en cybersécurit�
 Sous Linux (GCC et bibliothèque standard POSIX) :
 
 ```bash
-git clone [https://github.com/anais-hamrani/c-port-scanner.git](https://github.com/anais-hamrani/c-port-scanner.git)
+git clone https://github.com/anais-hamrani/c-port-scanner.git
 cd c-port-scanner
 gcc -Wall -Wextra -O2 port_scanner.c -o scanner
 
 ./scanner <adresse_ip> <port_debut> <port_fin>
 
-$ ./scanner 127.0.0.1 20 85
-Scanning 127.0.0.1 (ports 20 to 85)...
+$ ./scanner 127.0.0.1 20 8080
+Port 21 : OUVERT
+[ALERTE] FTP : transfert en clair (non chiffré)
+    -> Bannière : 220 vsFTPd 3.0.3
+Port 8080 : OUVERT
+    -> Bannière : HTTP/1.0 200 OK
 
-[OPEN] Port 22/tcp  | Banner: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13
-[OPEN] Port 80/tcp  | Banner: (no spontaneous banner)
 
-Scan completed.
+## Avertissement
+
+Cet outil a été conçu uniquement à des fins pédagogiques et d'administration système. L'utilisation de ce scanner sur des réseaux ou machines sans autorisation préalable explicite est interdite.
