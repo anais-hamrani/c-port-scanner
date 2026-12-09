@@ -17,7 +17,7 @@ Ce projet a été développé dans le cadre de ma préparation en cybersécurit�
 - **Multiplexage I/O (`select()`) :** Permet de surveiller l'état d'écriture du descripteur de fichier dans un intervalle de temps précis, puis de vérifier le succès effectif de la connexion via `getsockopt(..., SO_ERROR, ...)`.
 - **Timeout de réception (`SO_RCVTIMEO`) :** Empêche le programme de rester en attente indéfiniment sur un service ouvert qui n'envoie pas de bannière spontanément (comme un serveur HTTP en attente d'une requête `GET`).
 
-## Prérequis, compilation & utilisation
+## Prérequis, compilation 
 
 Sous Linux (GCC et bibliothèque standard POSIX) :
 
@@ -27,14 +27,18 @@ cd c-port-scanner
 gcc -Wall -Wextra -O2 port_scanner.c -o scanner
 
 ./scanner <adresse_ip> <port_debut> <port_fin>
+```
 
+## Exemple d'utilisation
+
+```text
 $ ./scanner 127.0.0.1 20 8080
 Port 21 : OUVERT
 [ALERTE] FTP : transfert en clair (non chiffré)
     -> Bannière : 220 vsFTPd 3.0.3
 Port 8080 : OUVERT
     -> Bannière : HTTP/1.0 200 OK
-
+```
 
 ## Avertissement
 
